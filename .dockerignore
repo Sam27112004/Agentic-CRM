@@ -12,14 +12,19 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+**/venv/
 env/
 .pytest_cache/
+
+# Docs & editor/agent metadata
+docs/
+.agents/
 
 # Node / Frontend build artifacts
 frontend/node_modules/
 frontend/dist/
 
 # Local databases and uploads
-chroma_db/
+**/chroma_db/
 *.sqlite3
 *.db
