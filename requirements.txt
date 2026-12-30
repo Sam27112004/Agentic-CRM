@@ -10,3 +10,4 @@ beautifulsoup4
 chromadb
 sentence-transformers
 numpy
+google-genai
