@@ -200,7 +200,10 @@ agentic-crm/
 │   │   └── components/
 ├── data/
 │   └── email-data-advanced.json
-├── openapi.json                 # Full OpenAPI spec
+├── docs/
+│   ├── architecture/            # ARCHITECTURE.md, Mermaid sources, and PNG diagrams
+│   ├── openapi.json             # Full OpenAPI spec
+│   └── schema.sql               # Reference SQL schema
 ├── .env.example
 ├── requirements.txt
 └── README.md
@@ -370,11 +373,11 @@ curl "http://localhost:8000/rag/search?q=GDPR+data+portability"
 If you want to clear all emails, threads, contacts, actions, drafts, and jobs from the database (for example, to re-run the simulation from scratch), run the database reset script:
 
 ```bash
-# If running from the project root:
-python backend/reset_db.py
+# Clear all application tables:
+python backend/scripts/reset_db.py
 
-# If running from inside the backend directory:
-python reset_db.py
+# Clear inbox data while keeping contacts and knowledge base chunks:
+python backend/scripts/reset_db.py --keep-contacts
 ```
 
 ---
@@ -411,7 +414,7 @@ curl -X POST http://localhost:8000/api/ingest \
 
 ## API Reference
 
-Full spec available at `/docs` (Swagger UI) or in `openapi.json`.
+Full spec available at `/docs` (Swagger UI) or in `docs/openapi.json`.
 
 | Method | Endpoint | Description |
 |---|---|---|

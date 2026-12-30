@@ -6,7 +6,7 @@
 ## Preparation (Before Recording)
 1. Ensure the PostgreSQL database is completely fresh and seeded only with contacts:
    ```bash
-   python -m backend.services.reset_inbox
+   python backend/scripts/reset_db.py --keep-contacts
    python -m backend.services.seed_contacts
    ```
 2. Verify the RAG database is seeded:
@@ -63,6 +63,6 @@
 - **Action:** Highlight the **At-Risk Accounts** panel, showing users whose sentiment has dropped consecutively, giving human agents a prioritized hitlist to prevent churn.
 
 ## 6. Architecture & Conclusion (8:00 - 9:00)
-- **Visual:** Open the `architecture.png` (or `er_diagram.mmd` rendered) to show the flow.
+- **Visual:** Open `docs/architecture/architecture.png` (or `docs/architecture/er_diagram.mmd` rendered) to show the flow.
 - **Narrative:** Briefly wrap up by pointing out the multi-layer pipeline: "Raw emails hit a heuristic pre-filter (FastAPI), then an LLM classifier, and finally the ReAct agent which interacts with ChromaDB for RAG and PostgreSQL for state, all orchestrating asynchronously without Celery."
 - **Call to Action:** "Check out the repo for the full schema and code!"
