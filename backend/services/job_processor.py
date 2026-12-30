@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.models import Email, ProcessingJob
+from backend.models import Contact, Email, ProcessingJob
 from backend.services.heuristic_filter import apply_heuristics
 
 logger = logging.getLogger(__name__)
@@ -71,8 +71,6 @@ class JobProcessor:
                     email.confidence = llm_result.confidence
                     email.raw_entities = llm_result.detected_entities.model_dump() if hasattr(llm_result.detected_entities, "model_dump") else {}
                     # Check sentiment deterioration (3+ consecutive negative emails)
-                    from sqlalchemy import select
-                    from backend.models.contact import Contact
                     recent_emails = self.db.scalars(
                         select(Email)
                         .where(Email.sender == email.sender)

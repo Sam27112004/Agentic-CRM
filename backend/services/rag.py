@@ -2,7 +2,6 @@ import os
 import argparse
 import glob
 from typing import List, Dict, Any
-from sentence_transformers import SentenceTransformer
 import chromadb
 from dotenv import load_dotenv
 
@@ -25,6 +24,8 @@ def get_rag_service() -> "RAGService":
 
 class KnowledgeBaseSeeder:
     def __init__(self):
+        from sentence_transformers import SentenceTransformer
+
         self.chroma_client = chromadb.PersistentClient(path=CHROMA_PERSIST_PATH)
         self.collection = self.chroma_client.get_or_create_collection(name="knowledge_base")
         self.model = SentenceTransformer(EMBEDDING_MODEL)

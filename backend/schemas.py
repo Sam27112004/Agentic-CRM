@@ -53,3 +53,9 @@ class ContactStatusUpdatePayload(BaseModel):
 
 class RespondPayload(BaseModel):
     content: str
+
+
+class EmailUpdatePayload(BaseModel):
+    status: Optional[str] = None
+    category: Optional[str] = None
+    requires_human: Optional[bool] = None

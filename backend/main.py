@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db, init_db
 from backend.models import Action, Contact, Draft, Email, Thread
-from backend.schemas import IngestEmailPayload, IngestResponse, JobStatusResponse
+from backend.schemas import EmailUpdatePayload, IngestEmailPayload, IngestResponse, JobStatusResponse
 from backend.services.ingestion import IngestionError, get_job_status, ingest_email
 from backend.services.job_processor import JobProcessor
 from backend.services.rag import get_rag_service
@@ -146,8 +146,14 @@ def list_emails(
     count_query = select(func.count()).select_from(query.subquery())
     total = db.scalar(count_query) or 0
 
-    # Sort
-    sort_col = getattr(Email, sort_by, Email.timestamp)
+    # Sort (allowlisted columns only)
+    allowed_sort_columns = {
+        "timestamp": Email.timestamp,
+        "category": Email.category,
+        "urgency": Email.urgency,
+        "sentiment_score": Email.sentiment_score,
+    }
+    sort_col = allowed_sort_columns.get(sort_by, Email.timestamp)
     if sort_dir == "asc":
         query = query.order_by(sort_col.asc())
     else:
@@ -182,11 +188,6 @@ def list_emails(
             for e in emails
         ],
     }
-
-class EmailUpdatePayload(BaseModel):
-    status: Optional[str] = None
-    category: Optional[str] = None
-    requires_human: Optional[bool] = None
 
 @app.patch("/api/emails/{email_id}")
 def update_email(email_id: int, payload: EmailUpdatePayload, db: Session = Depends(get_db)):
