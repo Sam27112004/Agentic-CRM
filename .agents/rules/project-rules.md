@@ -9,9 +9,9 @@ Read the relevant doc before changing code — never guess schemas, endpoints, o
 - `docs/project-status.md` — current progress tracker and next atomic sub-task
 - `docs/TODO.md` — full enterprise enhancement roadmap (Layers 1–9)
 - `README.md` — architecture overview, API contract, DB schema, and special scenarios (`msg_033`, `msg_038`, `msg_041`, `msg_052`, `msg_056`, `msg_060`)
-- `ARCHITECTURE.md` (source diagrams: `architecture.mmd`, `er_diagram.mmd`) — system flow and ER diagram
+- `docs/architecture/ARCHITECTURE.md` (source diagrams: `docs/architecture/architecture.mmd`, `docs/architecture/er_diagram.mmd`) — system flow and ER diagram
 - `docs/project_deep_dive.md` — plain-English explanation of the current system
-- `openapi.json` and `schema.sql` — API and SQL schema snapshots
+- `docs/openapi.json` and `docs/schema.sql` — API and SQL schema snapshots
 - `backend/knowledge_base/*.md` — the 6 RAG policy source files (`pricing_policy.md`, `sla_policy.md`, `refund_policy.md`, `api_docs.md`, `compliance_faq.md`, `escalation_matrix.md`)
 - Note: `COPILOT.md` is gitignored and reflects an older MVP snapshot (Phases 1–5 only). Treat the live code and `docs/project-status.md` as authoritative.
 
@@ -45,7 +45,10 @@ Read the relevant doc before changing code — never guess schemas, endpoints, o
 - **Frontend & routing:**
   - Local dev proxies API prefixes via `frontend/vite.config.js`; deployed builds use `VITE_API_BASE_URL` in `frontend/src/hooks/useApi.js`. If adding a new top-level backend route prefix, add it to `frontend/vite.config.js` as well.
 - **Repo hygiene & dependencies:**
-  - Do not commit `.env`, secrets, or incidental runtime changes under `chroma_db/` or `backend/chroma_db/`.
+  - Do not commit `.env`, secrets, or runtime vector store files (`chroma_db/`, `*.sqlite3`, `*.db`).
+  - Keep utility scripts (like `backend/scripts/reset_db.py`) separate from runtime modules in `backend/services/`.
+  - Keep all Pydantic API request/response payloads in `backend/schemas.py` rather than defining them inline in `backend/main.py`.
+  - Allowlist sortable query columns instead of passing user input to `getattr()`.
   - Prefer the existing lightweight stack (FastAPI `BackgroundTasks`, ChromaDB, local `sentence-transformers`, SQLAlchemy/PostgreSQL, React/Vite/Tailwind). Get explicit approval before adding Redis, Celery, Kafka, LangGraph, `pgvector`, or new paid services.
 
 ## Verification Commands (Windows PowerShell)

@@ -9,7 +9,7 @@ The core MVP pipeline and deployment config (Docker + Render + GitHub Actions CI
 ## Current Phase
 
 - **Current Phase:** Phase A — Testing & Pipeline Hardening
-- **Last completed:** `2026-08-29 17:55 +05:30` — Fixed CORS configuration to use `allow_origin_regex` for valid credentials support (`f993d94`).
+- **Last completed:** `2026-12-30` — Repo cleanup complete: removed scratch files/stubs (`112086f`), untracked `chroma_db/` artifacts (`9dcceed`), fixed `alembic.ini`/`requirements.txt`/Gemini config drift (`e114519`), organized docs into `docs/` and consolidated `backend/scripts/reset_db.py` (`eed7e0e`), and fixed `rag.py` lazy loading + `main.py`/`schemas.py`/`job_processor.py` cleanup (`12a62da`).
 
 ---
 
@@ -29,6 +29,7 @@ The core MVP pipeline and deployment config (Docker + Render + GitHub Actions CI
 - [x] **Frontend dashboard:** `Inbox.jsx`, `ThreadWorkspace.jsx`, `Analytics.jsx`, and `useApi.js` hook
 - [x] **Existing unit tests:** `test_ingestion.py`, `test_heuristic_filter.py`, `test_job_processor.py`, and `test_agent_tools.py`
 - [x] **DevOps & deployment:** `Dockerfile.backend`, `Dockerfile.frontend`, `docker-compose.yml`, `render.yaml`, and `.github/workflows/ci.yml`
+- [x] **Repository cleanup & baseline optimization:** Removed scratch scripts, empty stubs, and duplicate `backend/venv/` & `backend/chroma_db/`; untracked runtime `chroma_db/`; added missing `google-genai` to `requirements.txt`; aligned Gemini configs; moved docs/diagrams/specs under `docs/`; consolidated `backend/scripts/reset_db.py`; fixed true lazy loading in `rag.py` (`pytest` `31.51s -> 2.85s`)
 
 ---
 
